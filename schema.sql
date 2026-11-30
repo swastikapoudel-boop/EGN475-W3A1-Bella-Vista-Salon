@@ -15,13 +15,17 @@ CREATE TABLE users (
 );
 
 -- Services offered by the salon, with prices stored as whole cents.
+
 CREATE TABLE services (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT 'Beauty',
+    description TEXT NOT NULL DEFAULT '',
     duration_minutes INTEGER NOT NULL DEFAULT 30,
     price_cents INTEGER NOT NULL,
     active INTEGER NOT NULL DEFAULT 1
 );
+
 
 -- A booking belongs to one service and may be associated with a staff user.
 -- date is stored as TEXT in YYYY-MM-DD format; time is stored as TEXT.
@@ -40,13 +44,34 @@ CREATE TABLE appointments (
     FOREIGN KEY (service_id) REFERENCES services(id)
 );
 
-INSERT INTO services (name, duration_minutes, price_cents, active) VALUES
-    ('Classic Haircut', 45, 4500, 1),
-    ('Hair Coloring', 120, 12500, 1),
-    ('Blowout', 45, 5500, 1),
-    ('Manicure', 45, 3500, 1),
-    ('Pedicure', 60, 5000, 1),
-    ('Signature Facial', 60, 7500, 1);
+
+INSERT INTO services
+    (name, category, description, duration_minutes, price_cents, active)
+VALUES
+    ('Classic Haircut', 'Hair',
+     'Professional haircut and styling tailored to your look.',
+     45, 4500, 1),
+
+    ('Hair Coloring', 'Hair',
+     'Custom hair color services for a fresh new look.',
+     120, 12500, 1),
+
+    ('Blowout', 'Hair',
+     'Professional blowout for a smooth and polished finish.',
+     45, 5500, 1),
+
+    ('Manicure', 'Nails',
+     'Professional nail care and manicure treatment.',
+     45, 3500, 1),
+
+    ('Pedicure', 'Nails',
+     'Relaxing pedicure with nail care and polish.',
+     60, 5000, 1),
+
+    ('Signature Facial', 'Skin',
+     'A refreshing facial treatment for healthy-looking skin.',
+     60, 7500, 1);
+
 
 INSERT INTO appointments
     (user_id, service_id, client_name, date, time, notes)
